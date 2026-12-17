@@ -1,17 +1,17 @@
 # BÀI LÀM PHA 2 – HACKATHON 01
 
 - **Mã đề:** 08
-- **Họ tên:**
-- **Lớp:**
-- **Link repository:**
-- **Công cụ AI đã dùng (ChatGPT/Claude/Gemini):**
-- **Link trò chuyện (Share), mỗi cuộc trò chuyện một dòng:**
+- **Họ tên:** Đỗ Trung Hiếu
+- **Lớp:** CNTT5
+- **Link repository:** https://github.com/DoTrungHieu3010/HN-K25-CNTT5_CTDL-GT_H01.git
+- **Công cụ AI đã dùng (ChatGPT/Claude/Gemini):** Gemini
+- **Link trò chuyện (Share), mỗi cuộc trò chuyện một dòng:** https://share.gemini.google/nAebT9MaVewB
 
 ## 4.6. Đơn giặt rời hàng chờ
 
 > Chấm trực tiếp trên file cleanpro/hang_doi.py (phương thức roi_hang).
 
-- [ ] roi_hang
+- [x] roi_hang
 
 ## 4.7. Kiểm thử roi_hang với pytest
 
@@ -20,8 +20,7 @@
 ### Kết quả chạy python -m pytest -q test_roi_hang.py
 
 ```text
-(Dán kết quả vào đây – xoá dòng này)
-
+2 failed, 1 warning in 0.11s
 ```
 
 ## 4.8. Kiểm chứng và phân tích
@@ -29,7 +28,15 @@
 ### a) Kết quả chạy python kiem_chung.py
 
 ```text
-(Dán toàn bộ kết quả vào đây – xoá dòng này)
+TH1. Hàng rỗng, gọi roi_hang("DG-111")
+   roi_hang trả False; to_list() = []; size() = 0; head is None: True; tail is None: True
+TH2. Hàng chỉ có DG-111, đơn giặt đó rời hàng
+   roi_hang trả True; to_list() = []; size() = 0; head is None: True; tail is None: True
+TH3. Hàng DG-111, DG-222, DG-333; đơn giặt cuối rời hàng, sau đó thêm DG-444
+   roi_hang trả True; to_list() = ['DG-111', 'DG-222']; size() = 2; head is None: False; tail is None: False
+   Sau khi thêm DG-444: to_list() = ['DG-111', 'DG-222', 'DG-444']; size() = 3; head is None: False; tail is None: False
+TH4. Hàng DG-111, DG-222; gọi roi_hang("DG-999") (không có trong hàng)
+   roi_hang trả False; to_list() = ['DG-111', 'DG-222']; size() = 2; head is None: False; tail is None: False
 
 ```
 
